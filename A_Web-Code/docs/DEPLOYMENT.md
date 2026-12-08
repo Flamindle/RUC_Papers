@@ -1,7 +1,30 @@
-# GitHub Pages 发布
+# GitHub Pages 部署
 
-1. 将项目推送至 `Flamindle/RUC_Papers` 的 `main` 分支。部署工作流必须位于仓库根目录 `.github/workflows/deploy.yml`（GitHub 不会读取 `A_Web-Code/.github/workflows/`）；构建命令在 `A_Web-Code/` 执行，发布 `A_Web-Code/dist/`。
-2. GitHub 仓库 Settings → Pages → Build and deployment，将 Source 设为 GitHub Actions。
-3. Actions 中 `Deploy GitHub Pages` 成功后访问 `https://flamindle.github.io/RUC_CourseMaterials/`。
+## 自动部署
 
-后续 `A_Web-Code/**` 变更推送到 main 时自动构建发布，也可手动运行工作流。Vite 使用相对资源路径，因此适配项目站点子路径。GitHub 仓库代码页地址与 Pages 站点地址不同；发布后访问 `https://flamindle.github.io/RUC_CourseMaterials/`。失败时先查看 Actions 日志；资源 404 时检查相对路径和浏览器控制台。
+仓库根目录 `.github/workflows/deploy.yml` 使用 GitHub Actions 构建 `A_Web-Code/` 并发布 `A_Web-Code/dist/`。工作流在 `main` 分支上的以下内容变化时运行：
+
+- `A_Web-Code/**`
+- `.github/workflows/deploy.yml`
+- `01 小论文/**`
+- `02 大论文/**`
+
+工作流使用 Node.js 20、`npm ci` 和 `npm run build`，随后上传 Pages 构建产物并部署。也可以从仓库 **Actions** 页面手动运行 `Deploy GitHub Pages`。
+
+## 首次启用
+
+1. 推送代码到 GitHub 仓库。
+2. 打开仓库 **Settings → Pages**。
+3. 将 **Build and deployment → Source** 设为 **GitHub Actions**。
+4. 在 **Actions** 页面等待 `Deploy GitHub Pages` 完成。
+5. 打开工作流输出的站点地址。项目站点地址通常为 `https://flamindle.github.io/RUC_Papers/`。
+
+## 检查问题
+
+- **工作流未触发**：确认分支为 `main` 且变更路径匹配触发规则。
+- **部署权限错误**：检查 Pages 已选择 GitHub Actions，以及仓库 Actions/Pages 权限设置。
+- **目录为空**：资料目录内必须存在 Git 已跟踪文件；检查 Actions checkout 后 `git ls-files` 可见的路径和分类名。
+- **目录加载失败**：检查浏览器网络面板中的 `catalog.json` 请求及 Pages 子路径。
+- **下载失败**：确认仓库、分支、文件路径和访客访问权限。私有仓库的文件链接通常不能匿名访问。
+
+部署只负责发布静态网页和目录索引，不会改变资料仓库的可见性设置。
