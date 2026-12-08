@@ -10,6 +10,8 @@
 
 检索、观感会相对好一点。
 
+另一个相关项目（课程+国考）： https://github.com/Flamindle/RUC_CourseMaterials
+
 ## 一、小论文
 
 ### 1. 如何查找指定类型期刊并获取其投稿方式
