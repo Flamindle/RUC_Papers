@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="中国人民大学论文资料目录与学习资源下载" />
+    <meta name="theme-color" content="#f6f3ec" />
+    <title>人大论文资料 · 学习资源</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#top">RUC <span>COURSE NOTES</span></a>
+        <a class="repo-link" href="https://github.com/Flamindle/RUC_Papers">项目仓库 ↗</a>
+      </header>
+
+      <section class="hero" id="top">
+        <p class="eyebrow">PERSONAL STUDY ARCHIVE · RENMIN UNIVERSITY OF CHINA</p>
+        <h1>需要的学习资料，<br /><em>检索并下载所需文件。</em></h1>
+        <p class="intro">按论文阶段与主题分类浏览。网页提供资源说明和下载入口，文件由 GitHub Releases 分批维护。</p>
+        <a class="button" href="#resources">查找资源 <span>↓</span></a>
+        <div class="seal">EST.<br />2023</div>
+      </section>
+
+      <section class="section" id="resources" aria-labelledby="resources-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BROWSE THE ARCHIVE</p>
+            <h2 id="resources-title">论文资料</h2>
+          </div>
+          <span class="count" id="resource-count">正在加载</span>
+        </div>
+
+        <div class="catalog-tools">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="resource-search" type="search" placeholder="搜索论文阶段、名称或关键词" autocomplete="off" />
+          </label>
+          <nav class="filters" id="category-filters" aria-label="资源分类"></nav>
+        </div>
+
+        <nav class="breadcrumbs" id="breadcrumbs" aria-label="当前目录"></nav>
+        <div class="file-tree" id="file-tree" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-symbol">＋</span>
+          <h3>当前分类暂无已跟踪文件</h3>
+          <p>此分类下暂时没有可展示的仓库文件。</p>
+        </div>
+      </section>
+
+      <aside class="note">
+        <span class="note-mark" aria-hidden="true">i</span>
+        <div>
+          <strong>关于资料使用</strong>
+          <p>资料由个人学习整理而来，版权归原作者及出版方所有。请尊重来源与授权；网页仅列出经过审核、可公开分享的资源，不代表学校官方立场。</p>
+        </div>
+        <a href="https://github.com/Flamindle/RUC_Papers#%E4%B8%80%E3%80%81%E8%B5%84%E6%96%99%E7%AF%87">完整说明 ↗</a>
+      </aside>
+
+      <footer><span>RUC PAPERS ARCHIVE</span><span>整理 · 分享 · 持续更新</span></footer>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
